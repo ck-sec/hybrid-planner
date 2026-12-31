@@ -180,6 +180,15 @@ test('Garmin CSV marketing promises local evidence review, not account integrati
   assert.doesNotMatch(home, /Not yet\. FIT|starting point is entered manually/)
 })
 
+test('every page shows the contact address, and privacy says what happens to mail', () => {
+  const link = '<!--email_off--><a href="mailto:christoph@kopkascanvas.com">christoph@kopkascanvas.com</a><!--/email_off-->'
+  const pages = marketingPages()
+  for (const page of pages) assert.ok(page.html.includes(link), page.path)
+  const privacy = pages.find(page => page.path === '/privacy/')!.html
+  assert.equal(privacy.split(link).length - 1, 2)
+  assert.match(privacy, /used only to answer you, and are deleted when you ask/)
+})
+
 test('privacy describes local ownership without claiming all data can never leave the device', () => {
   const pages = marketingPages()
   const home = pages.find(page => page.path === '/')!.html
