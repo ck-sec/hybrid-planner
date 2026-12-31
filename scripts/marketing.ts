@@ -3,6 +3,9 @@ import type { MarketingGuide } from './marketing-content.ts'
 
 export const siteOrigin = 'https://hybridcoach.ai'
 export const sourceUrl = 'https://github.com/ck-sec/hybrid-planner'
+const contactEmail = 'christoph@kopkascanvas.com'
+// The comments keep Cloudflare from rewriting the address and adding its decoding script to the page.
+const contactLink = `<!--email_off--><a href="mailto:${contactEmail}">${contactEmail}</a><!--/email_off-->`
 const publishedDate = '2026-09-05'
 const arrow = '<span aria-hidden="true">&rarr;</span>'
 
@@ -49,7 +52,7 @@ function navigation(root: string, path: string): string {
 
 function footer(root: string): string {
   return `<footer class="site-footer wrap">
-    <div>${brand(root)}<p>Your data. Your workouts. Your terms.</p></div>
+    <div>${brand(root)}<p>Your data. Your workouts. Your terms.</p><p class="footer-contact">${contactLink}</p></div>
     <nav aria-label="Footer navigation">
       <a href="${root}learn/">Guides</a><a href="${root}method/">Our approach</a>
       <a href="${root}privacy/">Privacy &amp; your data</a><a href="${sourceUrl}">GitHub ${arrow}</a>
@@ -256,13 +259,13 @@ function method(): string {
 
 function privacy(): string {
   return `<section class="page-intro wrap"><p class="eyebrow">Local first, in plain language</p><h1>Your data.<br><span class="serif">Your choice to share.</span></h1><p>What stays in your browser, what the host sees, and what you choose to share.</p></section>
-    <div class="document-layout wrap"><aside><p class="eyebrow">Privacy &amp; your data</p><p class="fine-print">Updated 7 September 2026</p></aside><div class="prose">
+    <div class="document-layout wrap"><aside><p class="eyebrow">Privacy &amp; your data</p><p class="fine-print">Updated 31 December 2026</p></aside><div class="prose">
       <section><h2>Your training records are saved in this browser.</h2><p>Setup, custom definitions, plans, logs, feedback and selected normalized Garmin CSV records are stored in IndexedDB in this browser. CSV files are read locally, not uploaded. Activity titles, locations and raw CSV text are not retained. Visiting /app/ on the same HTTPS domain does not upload records; brief sharing is a separate, explicit action.</p><p>There is no account, application backend, automatic cloud backup, advertising profile or training-data sync. Anyone with access to your browser profile may access records. Browser storage does not promise encryption or permanent retention.</p></section>
       <section><h2>Backups are your choice, and your responsibility.</h2><p>Export a local JSON backup from Settings. Import it in another browser or device to transfer records. Backups can contain personal training information; store them somewhere you trust.</p><p>Start a new plan keeps previous logged work as read-only history. It does not upload that history or create a remote backup. Clearing site data, private browsing or storage eviction can remove records, including previous plans.</p><p>Localhost, pages.dev previews and this domain have separate storage with no automatic exchange.</p></section>
       <section><h2>No telemetry, analytics or error-reporting scripts.</h2><p>No analytics beacons, advertising trackers, session recording, browser error reporting or tracking cookies. Fonts, graphics and app assets are served with the site, not third-party services.</p><p>Cloudflare serves and protects the static site, handling IP addresses and ordinary request metadata. Local-first does not mean a website makes no network requests. See <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare&rsquo;s privacy policy</a>.</p></section>
       <section><h2>AI is a separate, explicit connection.</h2><p>AI is optional at the final setup review and weekly review. Visiting, entering Goal or Routine, or opening a panel sends nothing to AI. Preview the brief, copy it into your own AI chat and paste the final JSON reply back. Copying alone contacts no provider. Opening a provider link visits that provider but does not send the brief automatically. Direct API integration is future work.</p><p>A setup brief includes your goal and date, desired routine, confirmed current-training facts when available, equipment and space, availability and fixed sessions, exercise selection, custom definitions, eligible catalog and profiles, reference cards and relevant planned sessions. Setup sharing does not include campaign session logs.</p><p><strong>A weekly-review brief additionally includes this week&rsquo;s actual training records:</strong> sets, repetitions, seconds, weights, duration, effort, notes and recorded health flags, plus easier/as-expected/harder feedback, optional distance and average heart rate, stopped-early outcomes and recorded changes. Partial work, skip reasons, removals, omissions and unlogged sessions stay distinct. Missing records remain unknown, not assumed completion. These records may be sensitive; preview them before sharing.</p><p>A separate default-off choice includes confirmed normalized Garmin records and their summary: activity type, local timestamp, timer duration, and optional distance, average heart rate, moving and elapsed time. Activity titles, locations and raw files are excluded. Prior-plan archives are not exported. The external provider or chat has its own terms and privacy policy.</p><p>This MVP does not ask for provider API keys or send requests through a Hybrid Coach proxy. Optional AI may cost money; manual planning, custom exercises and weekly review need no AI.</p></section>
       <section><h2>Browser-local in the same profile.</h2><p>The MVP saves your plans, library and logs in this browser profile. Reopen the planner in the same browser to continue with local records. AI chats require connectivity, and another browser or device needs an exported backup to see the same data.</p></section>
-      <section><h2>Questions or corrections.</h2><p>The source and public issue tracker are on <a href="${sourceUrl}">GitHub</a>. Do not post private records or pasted handoff JSON in a public issue. This site has no contact form, mailing-list signup, or data-collection endpoint.</p></section>
+      <section><h2>Questions or corrections.</h2><p>Write to ${contactLink}. Mail arrives in a mailbox at Aster Mail. Your address and message are used only to answer you, and are deleted when you ask.</p><p>The source and public issue tracker are on <a href="${sourceUrl}">GitHub</a>. Do not post private records or pasted handoff JSON in a public issue. This site has no contact form, mailing-list signup, or data-collection endpoint.</p></section>
     </div></div>`
 }
 

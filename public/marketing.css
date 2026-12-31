@@ -166,6 +166,9 @@ ul,ol{padding-left:1.4em}
 .site-footer .brand img{width:31px;height:31px}
 .site-footer .brand>span{font-size:21px}
 .site-footer>div>p{font-size:11px;margin-top:17px;color:var(--muted)}
+.site-footer>div>.footer-contact{margin-top:4px}
+.footer-contact a{min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
+.footer-contact a:hover{text-decoration:underline}
 .site-footer>nav{display:grid;grid-template-columns:1fr 1fr;gap:5px 25px;justify-self:end}
 .site-footer>nav>a{min-height:44px;display:flex;align-items:center;gap:10px;font-size:11px;text-decoration:none}
 .site-footer>nav>a:hover{text-decoration:underline}
